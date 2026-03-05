@@ -1,0 +1,557 @@
+/* ========================================
+   recipe-form.css - レシピ追加・編集ページ専用
+======================================== */
+
+body {
+    padding-bottom: 100px;
+}
+
+/* フォーム全体 */
+.recipe-form {
+    padding: 20px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* フォームグループ */
+.form-group {
+    margin-bottom: 24px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #333;
+}
+
+.required {
+    color: #e60000;
+    font-size: 12px;
+    font-weight: normal;
+}
+
+/* 画像アップロードエリア */
+.image-upload-area {
+    display: block;
+    cursor: pointer;
+}
+
+.image-placeholder {
+    width: 100%;
+    height: 250px;
+    background-color: #f5f5f5;
+    border: 2px dashed #ddd;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: background-color 0.2s;
+}
+
+.image-placeholder:hover {
+    background-color: #ebebeb;
+}
+
+.upload-icon-svg {
+    width: 48px;
+    height: 48px;
+    color: #999;
+    margin-bottom: 8px;
+}
+
+.upload-text {
+    color: #666;
+    font-size: 14px;
+}
+
+.preview-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* 入力欄 */
+input[type="text"],
+input[type="url"],
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+input[type="text"]:focus,
+input[type="url"]:focus,
+textarea:focus {
+    border-color: #666;
+}
+
+textarea {
+    resize: none;
+    min-height: 42px;
+    overflow: hidden;
+}
+
+/* エラーメッセージ */
+.error-message {
+    color: #e60000;
+    font-size: 14px;
+    margin-top: 4px;
+    display: block;
+}
+
+/* ========================================
+   タグ選択
+======================================== */
+
+.tag-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.tag-select-btn {
+    padding: 12px 40px;
+    background-color: #ee7800;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    align-self: flex-start;
+}
+
+.tag-select-btn:hover {
+    background-color: #ff962d;
+}
+
+.selected-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tag-badge {
+    padding: 6px 12px;
+    background-color: #e0e0e0;
+    border-radius: 16px;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.tag-remove {
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* ========================================
+   追加・削除ボタン
+======================================== */
+
+.add-item-btn {
+    padding: 10px 40px;
+    background-color: #f5f5f5;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    margin: 10px 0;
+}
+
+.add-item-btn:hover {
+    background-color: #ebebeb;
+}
+
+.delete-btn {
+    width: 40px;
+    height: 40px;
+    background-color: #e60000;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.delete-btn svg {
+    height: 20px;
+    color: white;
+}
+
+.delete-btn:hover {
+    background-color: #cc0000;
+}
+
+/* ========================================
+   材料リスト
+======================================== */
+
+.ingredient-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.ingredient-item {
+    display: grid;
+    grid-template-columns: 1fr 100px 40px;
+    gap: 8px;
+    align-items: center;
+}
+
+.ingredient-input,
+.quantity-input {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+/* ========================================
+   手順リスト
+======================================== */
+
+.step-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.step-item {
+    display: grid;
+    grid-template-columns: 30px 1fr 40px;
+    gap: 8px;
+    align-items: center;
+}
+
+.step-number {
+    width: 30px;
+    height: 30px;
+    background-color: #ee7800;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.step-input {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+/* ========================================
+   参考URL・取得ボタン
+======================================== */
+.form-group p {
+    color: #333;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.url-input-group {
+    display: flex;
+    gap: 8px;
+}
+
+.url-input-group input {
+    flex: 1;
+}
+
+.ogp-fetch-btn {
+    padding: 12px 20px;
+    background-color: #ee7800;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    white-space: nowrap;
+    font-size: 16px;
+    transition: background-color 0.2s;
+}
+
+.ogp-fetch-btn:hover {
+    background-color: #ff962d;
+}
+
+/* 保存ボタン */
+.save-btn {
+    width: 100%;
+    padding: 16px;
+    background-color: #ee7800;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    margin-top: 32px;
+}
+
+.save-btn:hover {
+    background-color: #ff962d;
+}
+
+/* ========================================
+   タグ選択モーダル
+======================================== */
+
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal-content {
+    background-color: white;
+    border-radius: 12px;
+    max-width: 600px;
+    width: 100%;
+    max-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.modal-header {
+    padding: 20px;
+    border-bottom: 1px solid #e0e0e0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-header h3 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+    color: #666;
+    padding: 0;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-close:hover {
+    color: #000;
+}
+
+.modal-body {
+    padding: 20px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.modal-footer {
+    padding: 16px 20px;
+    border-top: 1px solid #e0e0e0;
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+}
+
+/* タグ検索 */
+.tag-search {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+    margin-bottom: 16px;
+}
+
+/* 新規タグエリア */
+.new-tag-area {
+    margin-bottom: 16px;
+}
+
+.new-tag-btn {
+    width: 100%;
+    padding: 12px;
+    background-color: #f5f5f5;
+    border: 2px dashed #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.new-tag-btn:hover {
+    background-color: #ebebeb;
+}
+
+/* 新規タグフォーム */
+.new-tag-form {
+    padding: 16px;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    margin-bottom: 16px;
+}
+
+.new-tag-input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+/* 色選択 */
+.color-picker {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+}
+
+.color-btn {
+    width: 40px;
+    height: 40px;
+    border: 3px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: border-color 0.2s;
+}
+
+.color-btn:hover { border-color: #999; }
+.color-btn.selected { border-color: #000; }
+
+.color-btn--pink   { background-color: #ffcdd2; }
+.color-btn--yellow { background-color: #fff9c4; }
+.color-btn--green  { background-color: #c8e6c9; }
+.color-btn--blue   { background-color: #bbdefb; }
+.color-btn--purple { background-color: #e1bee7; }
+.color-btn--brown  { background-color: #d7ccc8; }
+.color-btn--gray   { background-color: #e0e0e0; }
+
+.new-tag-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.cancel-btn {
+    flex: 1;
+    padding: 10px;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.cancel-btn:hover { background-color: #f5f5f5; }
+
+.add-tag-btn {
+    flex: 1;
+    padding: 10px;
+    background-color: #000;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.add-tag-btn:hover { background-color: #333; }
+
+/* タグセクション */
+.tag-section { margin-bottom: 16px; }
+
+.tag-section h4 {
+    margin-bottom: 12px;
+    font-size: 14px;
+    color: #666;
+}
+
+/* タグリスト */
+.tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tag-checkbox { cursor: pointer; }
+
+.tag-checkbox input[type="checkbox"] { display: none; }
+
+.tag-label {
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    display: inline-block;
+    border: 2px solid transparent;
+    transition: all 0.15s;
+    cursor: pointer;
+    user-select: none;
+}
+
+.tag-checkbox input[type="checkbox"]:checked + .tag-label {
+    border-color: #000;
+    font-weight: 600;
+    box-shadow: 0 0 0 1px #000;
+}
+
+/* モーダルフッターボタン */
+.clear-btn {
+    padding: 10px 20px;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.clear-btn:hover { background-color: #f5f5f5; }
+
+.apply-btn {
+    padding: 10px 20px;
+    background-color: #000;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.apply-btn:hover { background-color: #333; }
+
+/* hidden系 */
+.hidden-input { display: none !important; }
+.hidden { display: none !important; }
